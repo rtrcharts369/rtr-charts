@@ -349,6 +349,38 @@
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.faq .plus{transition:none}
     .ticker-track,.marquee-track,.globe .spin,.globe .meridian,.orbit,.plan.hot,.wa-float::after,.ticker-label i{animation:none}
     }
+
+  /* professional motion + festival themes */
+  body{transition:background .6s ease,color .6s ease}
+  .nav{transition:box-shadow .3s ease,background .6s ease}
+  .nav.scrolled{box-shadow:0 12px 34px rgba(4,24,46,.14)}
+  .btn{transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(4,24,46,.18)}
+  .tile,.why-card,.step,.video,.plan,.stat,.svc div,.markets span{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,border-color .35s ease}
+  .tile:hover,.why-card:hover,.step:hover,.video:hover,.stat:hover{transform:translateY(-6px);box-shadow:0 24px 44px rgba(4,24,46,.13)}
+  .plan:hover{transform:translateY(-8px)}
+  .markets span:hover{transform:translateY(-3px);border-color:var(--lime)}
+  .hero{position:relative}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 15% 10%,rgba(11,191,174,.16),transparent 60%),radial-gradient(700px 340px at 90% 20%,rgba(155,232,21,.18),transparent 60%);animation:heroGlow 9s ease-in-out infinite alternate;pointer-events:none}
+  @keyframes heroGlow{from{opacity:.55;transform:translateY(-8px)}to{opacity:1;transform:translateY(8px)}}
+  .hero-in{position:relative;z-index:1}
+  .shot{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s ease}
+  .shot:hover{transform:translateY(-4px) scale(1.005)}
+  .festival-bar{display:none;text-align:center;padding:10px 16px;font-weight:800;font-size:14.5px;letter-spacing:.02em;color:#fff;background:linear-gradient(90deg,var(--fest-a,#9be815),var(--fest-b,#0bbfae));background-size:200% 100%;animation:festSlide 6s linear infinite}
+  @keyframes festSlide{to{background-position:200% 0}}
+  body.festival .festival-bar{display:block}
+  body.festival{--lime:var(--fest-a);--teal:var(--fest-b)}
+  body.festival .hero{background:linear-gradient(180deg,var(--fest-soft,#fff7e6),#fff)}
+  .festival-fx{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden;display:none}
+  body.festival .festival-fx{display:block}
+  .festival-fx i{position:absolute;top:-12px;width:8px;height:14px;border-radius:3px;opacity:.85;animation:festFall linear infinite}
+  @keyframes festFall{to{transform:translateY(110vh) rotate(720deg)}}
+  /* real earth */
+  .globe{opacity:.92;width:min(680px,125vw)}
+  .earth-img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;display:block;box-shadow:0 0 90px rgba(55,182,255,.55),inset -40px -30px 80px rgba(0,0,0,.55);animation:earthFloat 10s ease-in-out infinite;filter:saturate(1.08) contrast(1.03)}
+  @keyframes earthFloat{0%,100%{transform:translateY(-8px) rotate(-1deg)}50%{transform:translateY(10px) rotate(1deg)}}
+  .globe::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.22),transparent 42%),radial-gradient(circle at 78% 82%,rgba(0,0,0,.42),transparent 55%)}
+  @media(prefers-reduced-motion:reduce){.hero::before,.earth-img,.festival-bar,.festival-fx i{animation:none}.festival-fx{display:none!important}}
 </style>
 
 <script type="application/ld+json">
@@ -365,6 +397,7 @@
 </script>
 </head>
 <body id="top">
+<div class="festival-bar" id="festivalBar" role="status"></div><div class="festival-fx" id="festivalFx" aria-hidden="true"></div>
 
 <nav class="nav" aria-label="Main">
   <div class="nav-in">
@@ -722,29 +755,7 @@
 
   <!-- MARKETS -->
   <section class="band" aria-labelledby="markets-h">
-    <div class="globe" aria-hidden="true">
-      <div class="orbit"><i></i></div>
-      <svg viewBox="0 0 400 400" fill="none" stroke="#37d6c4" stroke-width="1.4">
-        <circle cx="200" cy="200" r="188" stroke="#9be815" stroke-width="2"/>
-        <g class="spin">
-          <circle cx="200" cy="200" r="150" stroke-dasharray="3 9"/>
-          <circle cx="200" cy="200" r="112" stroke-dasharray="3 11" opacity=".7"/>
-        </g>
-        <ellipse cx="200" cy="200" rx="188" ry="62"/>
-        <ellipse cx="200" cy="200" rx="188" ry="122" opacity=".75"/>
-        <ellipse cx="200" cy="200" rx="188" ry="168" opacity=".5"/>
-        <ellipse class="meridian" cx="200" cy="200" rx="188" ry="188"/>
-        <ellipse class="meridian m2" cx="200" cy="200" rx="188" ry="188"/>
-        <ellipse class="meridian m3" cx="200" cy="200" rx="188" ry="188"/>
-        <line x1="12" y1="200" x2="388" y2="200" opacity=".6"/>
-        <line x1="200" y1="12" x2="200" y2="388" opacity=".6"/>
-        <g fill="#9be815" stroke="none">
-          <circle cx="128" cy="132" r="5"/><circle cx="272" cy="104" r="4"/>
-          <circle cx="312" cy="226" r="5"/><circle cx="176" cy="292" r="4"/>
-          <circle cx="96" cy="238" r="4"/><circle cx="238" cy="176" r="5"/>
-        </g>
-      </svg>
-    </div>
+    <div class="globe" aria-hidden="true"><div class="orbit"><i></i></div><img class="earth-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Blue_Marble_(remastered).jpg?width=1024" alt="" loading="lazy"></div>
     <div class="wrap">
       <div class="head">
         <span class="label" style="color:var(--lime)">Worldwide Online Access</span>
@@ -991,6 +1002,32 @@
   window.addEventListener("resize", syncCta);
   syncCta();
 });
+</script>
+
+<script>
+(function(){
+  // Festival calendar: fixed-date major festivals + known movable dates 2026-2028. Theme only on the day, normal next day.
+  var fixed={"01-01":["New Year","#37b3ec","#9be815","#eaf7ff"],"01-14":["Makar Sankranti / Pongal","#ff9f1c","#ffd60a","#fff4df"],"01-26":["Republic Day","#ff9933","#138808","#fff3e6"],"08-15":["Independence Day","#ff9933","#138808","#fff3e6"],"10-31":["Halloween","#ff7518","#7b2cbf","#fff0e6"],"12-25":["Christmas","#d90429","#2a9d3a","#fff0f0"],"12-31":["New Year Eve","#7b2cbf","#37b3ec","#f3eaff"]};
+  var movable={"2026-03-03":"Holi","2026-03-20":"Eid al-Fitr","2026-04-03":"Good Friday","2026-04-05":"Easter","2026-05-27":"Eid al-Adha","2026-09-14":"Ganesh Chaturthi","2026-10-20":"Dussehra","2026-11-08":"Diwali","2027-03-22":"Holi","2027-03-10":"Eid al-Fitr","2027-03-26":"Good Friday","2027-03-28":"Easter","2027-05-17":"Eid al-Adha","2027-09-03":"Ganesh Chaturthi","2027-10-09":"Dussehra","2027-10-28":"Diwali","2028-03-11":"Holi","2028-02-28":"Eid al-Fitr","2028-04-14":"Good Friday","2028-04-16":"Easter","2028-05-06":"Eid al-Adha","2028-08-23":"Ganesh Chaturthi","2028-09-27":"Dussehra","2028-10-17":"Diwali"};
+  var colors={"Holi":["#ff2e88","#00c2ff","#fff0f7"],"Diwali":["#ff9f1c","#d90429","#fff4df"],"Christmas":["#d90429","#2a9d3a","#fff0f0"],"Eid al-Fitr":["#0a9367","#ffd60a","#eafff3"],"Eid al-Adha":["#0a9367","#ffd60a","#eafff3"],"Ganesh Chaturthi":["#ff7b00","#d90429","#fff2e6"],"Dussehra":["#ff7b00","#7b2cbf","#fff2e6"],"Easter":["#ff8fab","#7bdff2","#fff0f5"],"Good Friday":["#5a189a","#9d4edd","#f3eaff"]};
+  function pad(n){return (n<10?"0":"")+n}
+  function apply(){
+    var now=new Date(), key=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate()), md=pad(now.getMonth()+1)+"-"+pad(now.getDate());
+    var name=movable[key], theme=name?(colors[name]||["#ff9f1c","#0bbfae","#fff4df"]):null;
+    if(!name && fixed[md]){name=fixed[md][0];theme=fixed[md].slice(1)}
+    document.body.classList.remove("festival");
+    if(name){
+      document.body.style.setProperty("--fest-a",theme[0]);document.body.style.setProperty("--fest-b",theme[1]);document.body.style.setProperty("--fest-soft",theme[2]);
+      document.body.classList.add("festival");
+      var bar=document.getElementById("festivalBar"); if(bar) bar.textContent="✦ Happy "+name+" from RTR Charts ✦";
+      var fx=document.getElementById("festivalFx");
+      if(fx && !fx.children.length){var cols=[theme[0],theme[1],"#ffd60a","#ffffff"];for(var i=0;i<36;i++){var el=document.createElement("i");el.style.left=(Math.random()*100)+"%";el.style.background=cols[i%cols.length];el.style.animationDuration=(6+Math.random()*7)+"s";el.style.animationDelay=(-Math.random()*10)+"s";fx.appendChild(el)}}
+    }
+  }
+  apply(); setInterval(apply,60000);
+  var nav=document.querySelector(".nav");
+  addEventListener("scroll",function(){if(nav)nav.classList.toggle("scrolled",scrollY>10)},{passive:true});
+})();
 </script>
 </body>
 </html>
