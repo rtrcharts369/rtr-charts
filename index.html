@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light" />
+<meta name="color-scheme" content="dark" />
 
 <link rel="canonical" href="https://rtrcharts369.github.io/rtr-charts/" />
 <meta name="robots" content="index, follow" />
@@ -18,7 +18,7 @@
 <meta name="twitter:description" content="Entry, stoploss &amp; 7 targets marked before you trade. RTR 3.6.9 for TradingView, SuperCharting &amp; MT5." />
 <meta name="description" content="RTR Charts presents the RTR indicator (RTR 3.6.9) for TradingView, SuperCharting and MT5: BUY/SELL signals with entry, structure-based stoploss and 7 targets, EMA trend ribbon, ATR filter, multi-timeframe dashboard and auto alerts for Nifty, BankNifty, Gold, Forex and Crypto." />
 <meta name="robots" content="index,follow" />
-<meta name="theme-color" content="#04182e" />
+<meta name="theme-color" content="#020d1d" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="RTR CHARTS" />
 <meta property="og:title" content="RTR CHARTS — Entry, Stoploss &amp; Targets Marked On Your Chart" />
@@ -402,6 +402,57 @@
   .band .markets{position:relative}
   @media(max-width:700px){.band{padding:80px 0 190px}.band .globe{right:-38%;bottom:-30%}.band .svc{grid-template-columns:1fr;gap:22px}.band .svc>div+div{border-left:0}}
   @media(prefers-reduced-motion:reduce){.band .earth-img,.band .orbit{animation:none}}
+
+  /* DTC-like dark theme (whole site) */
+  :root{--navy:#04182e;--ink:#f4f9ff;--muted:#b9d2e6;--faint:#9db8cc;--bg:#020d1d;--soft:#061f38;--line:rgba(155,200,235,.18);--lime-d:#b8f34d;--teal-d:#2ee6d6}
+  html{background:#020d1d;color-scheme:dark}
+  body{background:radial-gradient(1100px 560px at 85% -5%,rgba(11,191,174,.14),transparent 60%),radial-gradient(900px 520px at 0% 18%,rgba(155,232,21,.07),transparent 55%),#020d1d;color:var(--ink)}
+  ::selection{background:var(--lime);color:#102a02}
+  .nav{background:rgba(2,13,29,.92);border-bottom:1px solid var(--line)}
+  .nav.scrolled{box-shadow:0 14px 38px rgba(0,0,0,.45)}
+  .brand{color:#fff}.brand small{color:var(--teal-d)}
+  .links a{color:var(--muted)}.links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+  .hero{background:linear-gradient(180deg,rgba(6,31,56,.72),rgba(2,13,29,.2));border-bottom:1px solid var(--line)}
+  body.festival .hero{background:linear-gradient(180deg,rgba(6,31,56,.78),rgba(2,13,29,.25))}
+  h1,h2,h3{color:#fff}
+  .label{color:var(--lime)}
+  .btn-line{background:rgba(255,255,255,.04);color:#fff;border-color:rgba(255,255,255,.32)}
+  .btn-line:hover{border-color:var(--lime);color:var(--lime)}
+  .btn-dark{background:#0a2c4f;color:#fff;border-color:rgba(255,255,255,.18)}
+  .btn-dark:hover{background:#0e3a66}
+  .chips li{background:rgba(255,255,255,.05);border-color:var(--line);color:#e8f3fc}
+  .chips li::before{color:var(--lime)}
+  section{background:transparent}
+  section.soft{background:linear-gradient(180deg,rgba(6,31,56,.82),rgba(4,24,46,.55));border-top:1px solid rgba(155,200,235,.08);border-bottom:1px solid rgba(155,200,235,.08)}
+  .why-card,.video,.step,.tile,.plan,.faq details,.compare{background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.022));border:1px solid var(--line);box-shadow:0 18px 42px rgba(0,0,0,.24)}
+  .tile:hover,.why-card:hover,.step:hover,.video:hover,.stat:hover{box-shadow:0 26px 52px rgba(0,0,0,.42);border-color:rgba(155,232,21,.38)}
+  .ic{background:rgba(11,191,174,.14);color:#2ee6d6}
+  .step .num{background:#0a2c4f;color:var(--lime);border:1px solid rgba(155,232,21,.35)}
+  .wall .shot{border:1px solid var(--line);box-shadow:0 24px 54px rgba(0,0,0,.45)}
+  .wall .shot figcaption{background:#04182e;color:var(--muted);border-top:1px solid var(--line)}
+  .wall .shot figcaption b{color:#fff}.wall .shot .zoom{color:var(--lime)}
+  .stat{background:rgba(255,255,255,.045);border:1px solid var(--line)}
+  .stat b{color:#fff}.stat b .plus{color:var(--lime)}
+  .plan h3{color:var(--muted)}
+  .plan ul li::before{background:rgba(155,232,21,.15);color:var(--lime)}
+  .plan.hot{background:linear-gradient(#062844,#04182e) padding-box,conic-gradient(from var(--neon-a),var(--lime),var(--teal),#37b3ec,var(--lime),#e8ff7a,var(--lime)) border-box}
+  .pay-note a,.faq .a a{color:#2ee6d6}
+  .chip{background:rgba(255,255,255,.05);border-color:var(--line);color:#eef7ff}
+  .ladder div{background:rgba(255,255,255,.06)}
+  .ladder .t{background:rgba(34,197,94,.16);color:#7bf0a2}
+  .ladder .e{background:rgba(59,130,246,.18);color:#9ec5ff}
+  .ladder .sl{background:rgba(239,68,68,.16);color:#ffb1b1}
+  .mtf div{background:rgba(2,13,29,.72);border:1px solid rgba(155,200,235,.14)}
+  .sess span{background:rgba(255,255,255,.06);color:var(--muted)}
+  .sess span.on{background:#0a2c4f;color:var(--lime);border:1px solid rgba(155,232,21,.35)}
+  .compare thead th{background:rgba(255,255,255,.05);color:var(--muted)}
+  .compare td.with::before{color:var(--lime)}
+  .faq .plus{background:rgba(155,232,21,.14);color:var(--lime)}
+  footer{background:#010914;border-top:1px solid var(--line);color:var(--faint)}
+  footer .flinks a{color:var(--muted)}footer .flinks a:hover{color:var(--lime)}
+  .support img{box-shadow:0 22px 48px rgba(0,0,0,.4)}
+  @media(max-width:700px){.hero-in{padding-top:44px}section{padding:60px 0}.why-card,.tile{padding:24px}.plan{padding:32px 22px}}
+
 </style>
 
 <script type="application/ld+json">
