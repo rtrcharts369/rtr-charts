@@ -621,7 +621,7 @@
 .wa-label{display:none}
 @media(max-width:760px){.wa-float{display:none}.mobile-cta{z-index:999}.mobile-cta .btn{min-height:58px;font-size:16px;font-weight:800}.mobile-cta .btn-wa{background:#22c55e;color:#fff;border:2px solid rgba(255,255,255,.9);box-shadow:0 10px 28px rgba(34,197,94,.45)}}
 </style>
-</head>
+<style id="earth-video">.earth-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}.band{padding:150px 0 110px;min-height:760px}.band::before{display:none}@media(max-width:700px){.band{padding:110px 0 90px;min-height:720px}.earth-video{object-position:62% center}.band::after{background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.62) 62%,rgba(0,0,0,.25)),linear-gradient(180deg,transparent 55%,rgba(0,0,0,.5))}}</style></head>
 <body id="top">
 <div class="festival-bar" id="festivalBar" role="status"></div><div class="festival-fx" id="festivalFx" aria-hidden="true"></div>
 
@@ -943,8 +943,8 @@
   </section>
 
   <!-- MARKETS -->
-  <section class="band" aria-labelledby="markets-h">
-    <svg class="earth-arcs" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="hubGlow"><stop offset="0%" stop-color="#d9fbff" stop-opacity="1"/><stop offset="35%" stop-color="#22d3ee" stop-opacity=".65"/><stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/></radialGradient></defs><path id="arc1" class="a3" d="M560 430 Q 760 400 985 720"/><path id="arc2" d="M60 560 Q 520 640 985 720"/><path id="arc3" class="a2" d="M-20 760 Q 500 760 985 720"/><path id="arc4" class="a2" d="M240 980 Q 640 860 985 720"/><path class="flow" d="M560 430 Q 760 400 985 720"/><path class="flow f2" d="M60 560 Q 520 640 985 720"/><path class="flow f3" d="M-20 760 Q 500 760 985 720"/><path class="flow f4" d="M240 980 Q 640 860 985 720"/><circle class="pulse-dot" r="9"><animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#arc1"/></animateMotion></circle><circle class="pulse-dot" r="8"><animateMotion dur="4.6s" begin="-1.5s" repeatCount="indefinite"><mpath href="#arc2"/></animateMotion></circle><circle class="pulse-dot" r="8"><animateMotion dur="5.4s" begin="-2.8s" repeatCount="indefinite"><mpath href="#arc3"/></animateMotion></circle><circle class="pulse-dot" r="7"><animateMotion dur="6.2s" begin="-1s" repeatCount="indefinite"><mpath href="#arc4"/></animateMotion></circle><circle cx="985" cy="720" r="95" fill="url(#hubGlow)"/><circle class="ring2" cx="985" cy="720" r="52"/><circle class="ring" cx="985" cy="720" r="52"/><circle class="node hub-core" cx="985" cy="720" r="24"/><circle class="node" cx="905" cy="445" r="13"/><circle class="node" cx="845" cy="468" r="8"/><circle class="node" cx="745" cy="405" r="7"/><circle class="node" cx="575" cy="438" r="9"/></svg><div class="globe" aria-hidden="true"><img decoding="async" class="earth-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Black_Marble_-_Asia_and_Australia_(8246893143).jpg?width=1000" alt="" loading="lazy"></div><span class="earth-credit">Earth at night: NASA Black Marble</span>
+  <section class="band" aria-labelledby="markets-h"><video class="earth-video" autoplay muted loop playsinline preload="metadata" poster="earth-poster.webp" aria-hidden="true"><source src="earth.mp4" type="video/mp4"></video>
+    
     <div class="wrap">
       <div class="head">
         <span class="label" style="color:var(--lime)">Worldwide Online Access</span>
