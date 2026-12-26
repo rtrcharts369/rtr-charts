@@ -500,6 +500,57 @@
 .az-top.show{opacity:1;pointer-events:auto;transform:none}
 @media(prefers-reduced-motion:reduce){.az-reveal,.az-word{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}.az-candles{display:none}.ticker-track,.marquee-track,.wa-float::after{animation:none!important}}
 </style>
+
+<style id="dtc-earth-match">/* DTC earth match: night horizon arc */
+.band{isolation:isolate;background:radial-gradient(1100px 520px at 50% 112%,rgba(0,140,220,.34),transparent 62%),radial-gradient(700px 380px at 82% 96%,rgba(0,229,255,.14),transparent 60%),linear-gradient(180deg,#010814 0%,#02142a 46%,#03203f 78%,#02101f 100%);padding:104px 0 330px;text-align:left}
+.band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:180px;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(1,8,20,.55) 72%,#010814)}
+.band::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.58) 38%,rgba(0,0,0,.22) 62%,transparent 82%),radial-gradient(1.5px 1.5px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 28% 12%,#cfeaff,transparent),radial-gradient(1.5px 1.5px at 64% 16%,#fff,transparent),radial-gradient(1px 1px at 82% 26%,#cfeaff,transparent),radial-gradient(1px 1px at 92% 10%,#fff,transparent)}
+.band .wrap{z-index:3}
+.band .globe{top:auto;left:58%;right:auto;bottom:0;width:min(1420px,172vw);aspect-ratio:1;transform:translate(-50%,71%);opacity:1;z-index:0}
+.band .earth-img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:2px solid rgba(125,236,255,.85);filter:brightness(1.32) contrast(1.16) saturate(1.25);box-shadow:0 -22px 70px rgba(0,205,255,.55),0 -4px 22px rgba(140,240,255,.8),0 0 140px rgba(0,120,220,.45);animation:none!important}
+.band .globe::before{content:"";position:absolute;inset:-14px;border-radius:50%;border-top:3px solid rgba(160,245,255,.95);filter:blur(3px);z-index:2;pointer-events:none}
+.band .globe::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 0%,rgba(120,230,255,.20),transparent 34%),linear-gradient(180deg,rgba(0,60,110,.06),rgba(0,0,0,.38) 58%);z-index:1}
+.band .orbit{display:none}
+.earth-arcs{position:absolute;inset:-24% -16% auto -16%;width:132%;height:72%;z-index:2;overflow:visible;pointer-events:none}
+.earth-arcs path{fill:none;stroke:rgba(103,232,249,.5);stroke-width:1;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.earth-arcs path.a2{stroke:rgba(103,232,249,.3)}
+.earth-arcs path.a3{stroke:rgba(103,232,249,.2)}
+@keyframes arcFlow{to{stroke-dashoffset:-560}}
+.earth-arcs circle.node{fill:#d9fbff;filter:drop-shadow(0 0 6px rgba(0,229,255,.95));animation:nodePulse 3.2s ease-in-out infinite}
+.earth-arcs circle.n2{animation-delay:-1.1s}.earth-arcs circle.n3{animation-delay:-2s}.earth-arcs circle.n4{animation-delay:-.6s}
+@keyframes nodePulse{0%,100%{opacity:.55}50%{opacity:1}}
+.band .head{max-width:620px;margin:0;text-align:left}
+.band .label{color:#67e8f9;letter-spacing:.22em;text-transform:uppercase;font-size:13px;font-weight:800}
+.band h2{font-size:clamp(38px,5.4vw,64px);line-height:1.06;margin:16px 0 0;max-width:14ch;text-shadow:0 4px 34px rgba(0,0,0,.85)}
+.band .sub{max-width:56ch;margin:22px 0 0;font-size:17.5px;line-height:1.65;color:#e6f1f9;text-align:left;text-shadow:0 2px 18px rgba(0,0,0,.9)}
+.band-cta{margin:36px 0 58px;text-align:left}
+.band-cta .btn{background:linear-gradient(180deg,#ffe14d,#ffc400);color:#161200;border:0;border-radius:14px;padding:17px 58px;font-size:17px;font-weight:900;box-shadow:0 14px 38px rgba(255,196,0,.32)}
+.band-cta .btn:hover{box-shadow:0 18px 46px rgba(255,196,0,.45)}
+.band .svc{grid-template-columns:repeat(3,1fr);max-width:660px;margin:0;gap:0;text-align:left}
+.band .svc>div{padding:6px 20px 6px 0;background:none;border:0}
+.band .svc>div+div{border-left:1px solid rgba(255,255,255,.14);padding-left:20px}
+.band .svc b{display:block;color:#ffd21f;font-size:clamp(25px,3.4vw,40px);line-height:1.12;text-shadow:0 3px 22px rgba(0,0,0,.7)}
+.band .svc span{display:block;margin-top:8px;color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.band .markets{display:none}
+.earth-credit{position:absolute;right:16px;bottom:12px;z-index:3;font-size:10.5px;letter-spacing:.06em;color:rgba(190,225,245,.55)}
+@media(max-width:700px){
+ .band{padding:76px 0 215px}
+ .band::before{background:linear-gradient(180deg,rgba(0,0,0,.68) 0%,rgba(0,0,0,.5) 52%,rgba(0,0,0,.12) 82%,transparent)}
+ .band .globe{left:62%;width:215vw;transform:translate(-50%,73%)}
+ .band .svc>div{padding:4px 8px 4px 0}
+ .band .svc>div+div{padding-left:10px}
+ .band h2{font-size:36px}
+ .band .sub{font-size:15.5px;text-align:left}
+ .band-cta{margin:30px 0 44px}
+ .band-cta .btn{width:min(86vw,420px);padding:16px 20px}
+ .band .svc{grid-template-columns:repeat(3,1fr)}
+ .band .svc>div{padding:4px 8px}
+ .band .svc>div+div{border-left:1px solid rgba(255,255,255,.14)}
+ .band .svc b{font-size:19px}
+ .band .svc span{font-size:9.5px;letter-spacing:.08em}
+}
+@media(prefers-reduced-motion:reduce){.earth-arcs path,.earth-arcs circle{animation:none}}
+</style>
 </head>
 <body id="top">
 <div class="festival-bar" id="festivalBar" role="status"></div><div class="festival-fx" id="festivalFx" aria-hidden="true"></div>
@@ -860,7 +911,7 @@
 
   <!-- MARKETS -->
   <section class="band" aria-labelledby="markets-h">
-    <div class="globe" aria-hidden="true"><div class="orbit o2"></div><div class="orbit"><i></i></div><img class="earth-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Blue_Marble_(remastered).jpg?width=1024" alt="" loading="lazy"></div>
+    <div class="globe" aria-hidden="true"><svg class="earth-arcs" viewBox="0 0 1000 520" preserveAspectRatio="none"><defs><radialGradient id="hubGlow"><stop offset="0%" stop-color="#a5f3fc" stop-opacity=".95"/><stop offset="28%" stop-color="#22d3ee" stop-opacity=".55"/><stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/></radialGradient></defs><path d="M-40 470 Q 500 -190 1040 430"/><path class="a2" d="M-60 520 Q 520 -60 1060 500"/><path class="a3" d="M40 500 Q 500 -300 960 470"/><path d="M120 430 Q 360 210 625 150"/><path class="a2" d="M300 470 Q 480 260 625 150"/><path d="M930 420 Q 790 240 625 150"/><path class="a2" d="M820 480 Q 730 300 625 150"/><path class="a3" d="M470 500 Q 560 300 625 150"/><circle cx="625" cy="150" r="58" fill="url(#hubGlow)"/><circle class="node" cx="120" cy="430" r="4"/><circle class="node n2" cx="300" cy="470" r="3.5"/><circle class="node n3" cx="930" cy="420" r="4"/><circle class="node n4" cx="820" cy="480" r="3.5"/><circle class="node" cx="215" cy="238" r="3.5"/><circle class="node n2" cx="782" cy="222" r="3.5"/><circle class="node" cx="625" cy="150" r="6"/></svg><img class="earth-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Black_Marble_-_Asia_and_Australia_(8246893143).jpg?width=1400" alt="" loading="lazy"></div><span class="earth-credit">Earth at night: NASA Black Marble</span>
     <div class="wrap">
       <div class="head">
         <span class="label" style="color:var(--lime)">Worldwide Online Access</span>
