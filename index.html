@@ -623,18 +623,11 @@
 </style>
 <style id="earth-video">.earth-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}.band{padding:150px 0 110px;min-height:760px}.band::before{display:none}@media(max-width:700px){.band{padding:110px 0 90px;min-height:720px}.earth-video{object-position:62% center}.band::after{background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.62) 62%,rgba(0,0,0,.25)),linear-gradient(180deg,transparent 55%,rgba(0,0,0,.5))}}</style>
 <style id="standout-update">
-.live-demo{margin-top:34px;display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;background:linear-gradient(145deg,rgba(11,191,174,.14),rgba(255,255,255,.035));border:1px solid rgba(155,232,21,.35);border-radius:28px;padding:34px;overflow:hidden}
-.live-demo h3{font-size:clamp(28px,4vw,44px);line-height:1.08;margin:8px 0 14px}.live-demo p{color:#b9c6d8;line-height:1.65}
-.demo-steps{display:grid;gap:12px;margin:24px 0}.demo-steps span{padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(2,10,22,.45);animation:demoStep 6s ease-in-out infinite}.demo-steps span:nth-child(2){animation-delay:2s}.demo-steps span:nth-child(3){animation-delay:4s}.demo-steps b{color:var(--lime)}
-@keyframes demoStep{0%,28%,100%{transform:none;border-color:var(--line)}10%,22%{transform:translateX(6px);border-color:var(--lime);box-shadow:0 0 24px rgba(155,232,21,.18)}}
-.demo-phone{justify-self:center;width:min(320px,82vw);aspect-ratio:9/16;border:10px solid #101827;border-radius:38px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 42px rgba(11,191,174,.22);background:#000}
-.demo-phone video{width:100%;height:100%;object-fit:cover;display:block}
-@media(max-width:760px){.live-demo{grid-template-columns:1fr;padding:24px 18px}.demo-phone{width:min(290px,80vw)}}
 .wof-track{transition:transform .85s cubic-bezier(.22,.75,.18,1)}
 .plan.hot{transform:translateY(-12px) scale(1.025);z-index:2}
 .plan.hot .badge{font-size:13px;padding:8px 22px}
 @media(max-width:920px){.plan.hot{transform:none}}
-@media(prefers-reduced-motion:reduce){.demo-steps span{animation:none}.wof-track{transition:none}}
+@media(prefers-reduced-motion:reduce){.wof-track{transition:none}}
 </style>
 </head>
 <body id="top">
@@ -835,18 +828,6 @@
         </figure>
       </div>
 
-      <div class="live-demo">
-        <div>
-          <span class="label">Live Chart Demo</span>
-          <h3>Watch RTR load on a real chart</h3>
-          <p>This is a real TradingView screen recording. RTR 3.6.9 is added from Invite-only, then the entry, stop and targets appear on the chart.</p>
-          <div class="demo-steps"><span><b>1. Entry</b> marked at the signal</span><span><b>2. Stop</b> placed from chart structure</span><span><b>3. Targets</b> planned before the move</span></div>
-          <a class="btn btn-lime" href="https://in.tradingview.com/v/nDbnM2Dm/" target="_blank" rel="noopener">Open Chart on TradingView</a>
-        </div>
-        <a class="demo-phone" href="https://in.tradingview.com/v/nDbnM2Dm/" target="_blank" rel="noopener" aria-label="Open RTR chart on TradingView">
-          <video autoplay muted loop playsinline preload="metadata" poster="chart-demo-poster.webp"><source src="chart-demo.mp4" type="video/mp4"></video>
-        </a>
-      </div>
     </div>
   </section>
 
@@ -1283,5 +1264,5 @@ lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
 document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')openLb(cur-1);if(e.key==='ArrowRight')openLb(cur+1)});
 })();
 </script>
-<script>(function(){var v=document.querySelector('.demo-phone video');if(!v||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){if(e[0].isIntersecting){v.play().catch(function(){})}else{v.pause()}}).observe(v)})();</script></body>
+</body>
 </html>
