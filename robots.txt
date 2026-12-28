@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rtrcharts369.github.io/rtr-charts/sitemap.xml
