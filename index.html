@@ -541,7 +541,9 @@
  .hero .lede,.hero .cta,.hero .chips,.hero .hero-note{animation:azUp .8s .35s both}
  .hero .shot{animation:azUp .9s .5s both}
  @keyframes azUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
- .az-candles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+ .az-coins{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.az-coins i{position:absolute;bottom:-90px;font-style:normal;font-weight:800;opacity:.14;animation:azFloat linear infinite;text-shadow:0 0 18px rgba(255,190,60,.35)}
+.az-candles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
  .az-candles i{position:absolute;bottom:-70px;width:7px;border-radius:3px;opacity:.28;animation:azFloat linear infinite}
  .az-candles i::before{content:"";position:absolute;left:50%;top:-16px;bottom:-16px;width:1px;background:currentColor;transform:translateX(-50%)}
  @keyframes azFloat{to{transform:translateY(-115vh)}}
@@ -1229,7 +1231,8 @@
  if(h1&&!reduced){var idx=0;function wrap(node){[...node.childNodes].forEach(function(n){if(n.nodeType===3){var frag=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(w){if(!w.trim()){frag.appendChild(document.createTextNode(w))}else{var sp=document.createElement('span');sp.className='az-word';sp.style.setProperty('--az-d',(idx++*0.07)+'s');sp.textContent=w;frag.appendChild(sp)}});node.replaceChild(frag,n)}else if(n.nodeType===1)wrap(n)})}wrap(h1)}
  // floating candles
  var hero=document.querySelector('.hero');
- if(hero&&!reduced){var c=document.createElement('div');c.className='az-candles';c.setAttribute('aria-hidden','true');for(var i=0;i<22;i++){var el=document.createElement('i');var up=i%3!==0;el.style.left=(Math.random()*100)+'%';el.style.height=(26+Math.random()*54)+'px';el.style.background=up?'#22c55e':'#e5484d';el.style.color=up?'#22c55e':'#e5484d';el.style.animationDuration=(11+Math.random()*14)+'s';el.style.animationDelay=(-Math.random()*18)+'s';c.appendChild(el)}hero.prepend(c)}
+ if(hero&&!reduced){var c=document.createElement('div');c.className='az-candles';c.setAttribute('aria-hidden','true');for(var i=0;i<22;i++){var el=document.createElement('i');var up=i%3!==0;el.style.left=(Math.random()*100)+'%';el.style.height=(26+Math.random()*54)+'px';el.style.background=up?'#22c55e':'#e5484d';el.style.color=up?'#22c55e':'#e5484d';el.style.animationDuration=(11+Math.random()*14)+'s';el.style.animationDelay=(-Math.random()*18)+'s';c.appendChild(el)}hero.prepend(c)} if(hero&&!reduced){var cc=document.createElement('div');cc.className='az-coins';cc.setAttribute('aria-hidden','true');var sym=['$','\u20bf','$','\u20bf','$'];for(var j=0;j<16;j++){var ce=document.createElement('i');ce.textContent=sym[j%sym.length];ce.style.left=(Math.random()*100)+'%';ce.style.fontSize=(28+Math.random()*46)+'px';ce.style.color=j%2?'#f7931a':'#7ee787';ce.style.animationDuration=(14+Math.random()*16)+'s';ce.style.animationDelay=(-Math.random()*22)+'s';cc.appendChild(ce)}hero.prepend(cc)}
+
  // reveal all sections stagger
  var els=document.querySelectorAll('section .head,section h2,section .sub,.tile,.why-card,.step,.video,.plan,.stat,.compare,.wall .shot,.faq details,.svc>div,.markets span,.chips li,.platforms,.final .cta,footer .wrap>*');
  if('IntersectionObserver'in window&&!reduced){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('az-in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -5% 0px'});
