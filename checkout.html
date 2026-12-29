@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Secure Checkout | RTR Charts</title>
+<meta name="description" content="Secure checkout for RTR 3.6.9 plans by RTR Charts. Pay by card, UPI, net banking or crypto." />
+<link rel="icon" href="assets/img-5fbcc1c2.webp" />
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--bg:#05070d;--panel:#0b101c;--panel2:#0e1524;--line:#1c2638;--text:#f4f7fb;--muted:#9aa7ba;--lime:#b6f09c;--gold:#f5c451;--green:#4ade80}
+  body{background:radial-gradient(900px 500px at 50% -10%,#10233a 0%,var(--bg) 55%);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
+  a{color:inherit;text-decoration:none}
+  .note{background:#071426;border-bottom:1px solid var(--line);color:#dbe7f5;font-size:12.5px;padding:9px 16px;text-align:center}
+  .note b{color:var(--green)}
+  header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line);background:rgba(5,10,18,.85);position:sticky;top:0;backdrop-filter:blur(8px);z-index:5}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em}
+  .brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+  .brand small{display:block;font-weight:600;letter-spacing:.14em;color:var(--muted);font-size:10px}
+  .menu{color:var(--gold);font-size:22px;line-height:1}
+  .wrap{max-width:760px;margin:0 auto;padding:22px 16px 60px}
+  .toprow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:22px}
+  .back{border:1px solid var(--line);background:var(--panel);padding:9px 14px;border-radius:10px;font-size:13.5px;color:#dbe7f5}
+  .back:hover{border-color:#33465f}
+  .secure{color:var(--green);font-size:13.5px;font-weight:600;white-space:nowrap}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .card h2{font-size:17px;display:flex;align-items:center;gap:10px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:16px}
+  .num{background:var(--gold);color:#111;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex:0 0 auto}
+  .method{display:flex;align-items:center;gap:14px;border:1px solid var(--line);background:rgba(255,255,255,.015);border-radius:14px;padding:16px;margin-bottom:12px;transition:border-color .18s,transform .18s,background .18s}
+  .method:last-child{margin-bottom:0}
+  .method:hover{border-color:#3a5a3a;background:rgba(182,240,156,.04);transform:translateY(-1px)}
+  .icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .icon svg{width:21px;height:21px}
+  .i-card{background:#12233f;color:#7db4ff}.i-upi{background:#0d2b1d;color:#4ade80}.i-crypto{background:#2b2110;color:var(--gold)}
+  .method .t{font-weight:700;font-size:15.5px}
+  .method .d{color:var(--muted);font-size:13px;margin-top:2px}
+  .chev{margin-left:auto;color:#7c8aa0;font-size:20px}
+  .bag{color:var(--gold);display:inline-flex}
+  .bag svg{width:19px;height:19px}
+  .selected{border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(255,255,255,.015);margin-bottom:16px}
+  .tag{display:inline-block;background:#16305c;color:#9ec5ff;font-size:10.5px;font-weight:800;letter-spacing:.12em;padding:4px 8px;border-radius:6px;margin-bottom:9px}
+  .selected h3{font-size:20px;letter-spacing:.02em;text-transform:uppercase}
+  .selected p{color:var(--muted);font-size:13.5px;margin-top:4px}
+  .row{display:flex;justify-content:space-between;gap:16px;padding:7px 0;font-size:14.5px}
+  .row span{color:var(--muted)} .row b{font-weight:700;text-align:right}
+  .total{border-top:1px solid var(--line);margin-top:10px;padding-top:14px;font-size:16px}
+  .total span{color:var(--text);font-weight:800}
+  .total b{color:var(--gold)}
+  .safe{color:var(--muted);font-size:12.5px;margin-top:14px;display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+  .safe svg{width:15px;height:15px;color:var(--green);flex:0 0 auto;margin-top:1px}
+  .after{color:#dbe7f5;font-size:13.5px;line-height:1.6;margin-top:12px}
+  .after a{color:var(--lime);font-weight:700}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 16px 30px;line-height:1.7}
+  footer a{color:#dbe7f5}
+  @media(max-width:560px){.card{padding:18px 14px}.wrap{padding:18px 12px 50px}.selected h3{font-size:18px}.method{padding:14px 12px}}
+</style>
+</head>
+<body>
+<div class="note"><b>●</b> Note: if you are paying using Card or UPI, final payment will be made in INR (₹) through the secure payment page.</div>
+<header>
+  <a class="brand" href="./"><img src="assets/img-5fbcc1c2.webp" alt="RTR Charts logo" /><span>RTR CHARTS<small>RTR 3.6.9 INDICATOR</small></span></a>
+  <span class="menu" aria-hidden="true">☰</span>
+</header>
+
+<main class="wrap">
+  <div class="toprow">
+    <a class="back" href="./#plans">← Back to Plans</a>
+    <span class="secure">🛡 Secure Checkout</span>
+  </div>
+
+  <section class="card" aria-labelledby="pay-h">
+    <h2 id="pay-h"><span class="num">1</span> Select Payment Method</h2>
+
+    <a class="method" id="pay-card" href="#" target="_blank" rel="noopener">
+      <span class="icon i-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg></span>
+      <span><span class="t">Card Payment</span><div class="d">Credit, Debit, or International Cards</div></span>
+      <span class="chev">›</span>
+    </a>
+
+    <a class="method" id="pay-upi" href="#" target="_blank" rel="noopener">
+      <span class="icon i-upi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></span>
+      <span><span class="t">UPI / Net Banking</span><div class="d">Instant phone payments via UPI apps</div></span>
+      <span class="chev">›</span>
+    </a>
+
+    <a class="method" id="pay-crypto" href="#" target="_blank" rel="noopener">
+      <span class="icon i-crypto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4Z"/><path d="M12 12 20 7.4M12 12v9.2M12 12 4 7.4"/></svg></span>
+      <span><span class="t">Cryptocurrency</span><div class="d">Secure decentralized transfer (USDT, BTC)</div></span>
+      <span class="chev">›</span>
+    </a>
+  </section>
+
+  <section class="card" aria-labelledby="sum-h">
+    <h2 id="sum-h"><span class="bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg></span> Order Summary</h2>
+    <div class="selected">
+      <span class="tag">SELECTED PLAN</span>
+      <h3 id="plan-name">Premium Plan</h3>
+      <p id="plan-desc">Lifetime access to RTR 3.6.9 with signals, alerts, dashboard and strategy PDFs.</p>
+    </div>
+    <div class="row"><span>Price (Domestic)</span><b id="price-inr">₹10,999</b></div>
+    <div class="row"><span>Price (International)</span><b id="price-usd">$120</b></div>
+    <div class="row total"><span>Total Amount</span><b id="price-total">₹10,999 / $120</b></div>
+    <p class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 5 5.6v5.2c0 4.6 3 8 7 9.7 4-1.7 7-5.1 7-9.7V5.6Z"/><path d="m9 11.8 2.2 2.2L15.5 9.7"/></svg><span>Guaranteed safe and secure checkout processing via valid SSL certificates.</span></p>
+    <p class="after">After payment, share your TradingView username on <a href="https://wa.me/916281239145?text=Hi%20RTR%2C%20I%20paid%20for%20RTR.%20My%20TradingView%20username%20is" target="_blank" rel="noopener">WhatsApp</a> for invite-only activation. Access is normally delivered within 1 to 12 hours. Read the <a href="terms-and-condition.html">Terms and Refund Policy</a> before paying.</p>
+  </section>
+</main>
+
+<footer>RTR Charts · RTR 3.6.9 Indicator<br />Trading involves risk. RTR Charts is an educational chart analysis tool and does not guarantee profit.</footer>
+
+<script>
+(function(){
+  var plans={
+    basic:{name:"Basic Plan",label:"Basic",desc:"6 months access to RTR 3.6.9 with signals, alerts, dashboard and strategy PDFs.",inr:"₹5,999",usd:"$65",link:"https://rzp.io/rzp/kTGMb93U"},
+    pro:{name:"Pro Plan",label:"Pro",desc:"12 months access to RTR 3.6.9 with signals, alerts, dashboard and strategy PDFs.",inr:"₹8,999",usd:"$99",link:"https://rzp.io/rzp/TKoRQs9A"},
+    premium:{name:"Premium Plan",label:"Premium",desc:"Lifetime access to RTR 3.6.9 with signals, alerts, dashboard and strategy PDFs.",inr:"₹10,999",usd:"$120",link:"https://rzp.io/rzp/NFttSWA"}
+  };
+  var key=(new URLSearchParams(location.search).get("plan")||"premium").toLowerCase();
+  var plan=plans[key]||plans.premium;
+  document.title="Secure Checkout - "+plan.name+" | RTR Charts";
+  document.getElementById("plan-name").textContent=plan.name;
+  document.getElementById("plan-desc").textContent=plan.desc;
+  document.getElementById("price-inr").textContent=plan.inr;
+  document.getElementById("price-usd").textContent=plan.usd;
+  document.getElementById("price-total").textContent=plan.inr+" / "+plan.usd;
+  document.getElementById("pay-card").href=plan.link;
+  document.getElementById("pay-upi").href=plan.link;
+  var msg="Hi RTR, I want to purchase "+plan.label+" plan ("+plan.inr+" / "+plan.usd+") using crypto. Please share the crypto payment details.";
+  document.getElementById("pay-crypto").href="https://wa.me/916281239145?text="+encodeURIComponent(msg);
+})();
+</script>
+</body>
+</html>
