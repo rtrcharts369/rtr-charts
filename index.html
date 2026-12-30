@@ -656,6 +656,48 @@
 .hero-arrow-next{right:12px}
 @media(max-width:920px){.hero-dots{bottom:54px}.hero-arrow{width:38px;height:38px;font-size:22px}.hero-arrow-prev{left:8px}.hero-arrow-next{right:8px}}
 @media(prefers-reduced-motion:reduce){.hero-shots .hero-slide{transition:none}}
+
+/* centered hero: bold headline middle, carousel middle enlarged, details below image */
+.hero-in{display:flex;flex-direction:column;align-items:center;text-align:center;gap:36px;padding:64px 0 76px}
+.hero-top{max-width:940px;margin:0 auto}
+.hero h1{text-align:center;margin:0 auto;max-width:20ch}
+.hero-shots{width:min(920px,100%);margin:0 auto}
+.hero-details{max-width:880px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero .lede{text-align:center;margin:0 auto 28px;max-width:74ch}
+.hero .cta{justify-content:center}
+.hero .chips{justify-content:center}
+.hero .hero-note{text-align:center}
+.hero-shots .shot figcaption{justify-content:center;text-align:center}
+@media(max-width:920px){.hero-in{gap:28px;padding:46px 0 56px}.hero-shots{width:100%}.hero h1{max-width:16ch}}
+@media(max-width:700px){.hero-in{padding-top:40px;gap:24px}.hero h1{font-size:clamp(34px,10vw,44px)}}
+/* professional centered hero, balanced to screen */
+.hero .wrap{max-width:1180px}
+.hero-shots .shot{border:1px solid rgba(255,255,255,.14);box-shadow:0 34px 80px rgba(0,0,0,.45)}
+.hero-details .lede{font-size:17.5px;line-height:1.7}
+.hero-details .cta{width:100%}
+.hero-details .chips{max-width:820px}
+@media(max-width:920px){
+  .hero .wrap{padding:0 18px}
+  .hero-top{max-width:720px}
+  .hero-details{max-width:720px}
+}
+@media(max-width:700px){
+  .hero .wrap{padding:0 16px}
+  .hero-in{gap:26px;padding:38px 0 50px}
+  .hero h1{font-size:clamp(34px,9.4vw,42px);line-height:1.12;letter-spacing:-.02em;max-width:15ch}
+  .hero-shots{width:100%}
+  .hero-shots .shot{border-radius:16px}
+  .hero-shots .shot figcaption{padding:12px 14px;font-size:12.5px;line-height:1.45;gap:2px 10px}
+  .hero-shots .shot .zoom{margin-left:0}
+  .hero-dots{bottom:64px}
+  .hero-details{width:100%;padding:0 2px}
+  .hero-details .lede{font-size:16px;line-height:1.68;margin-bottom:24px}
+  .hero-details .cta{flex-direction:column;align-items:center;gap:12px}
+  .hero-details .cta .btn{width:min(360px,100%);min-height:54px}
+  .hero-details .chips{gap:8px;margin-top:22px}
+  .hero-details .chips li{font-size:12.5px;padding:7px 12px}
+  .hero .hero-note{font-size:13px;line-height:1.6;max-width:34ch;margin-top:20px}
+}
 </style>
 </head>
 <body id="top">
@@ -702,21 +744,8 @@
 
 <header class="hero">
   <div class="wrap hero-in">
-    <div>
+    <div class="hero-top">
       <h1>RTR Indicator by RTR Charts: entry, stoploss &amp; targets <span class="teal">marked before you trade.</span></h1>
-      <p class="lede">The <strong>RTR Indicator by RTR Charts</strong> (RTR 3.6.9) is a trading indicator setup for TradingView, SuperCharting and MT5. It puts a complete trade plan on your chart: <strong>BUY/SELL signals, structure-based stoploss and Target 1–7</strong>, with a trend ribbon, ATR volatility filter, session indicator, multi-timeframe dashboard and auto alerts.</p>
-      <div class="cta">
-        <a class="btn btn-lime" href="#plans">View Plans — from ₹5,999</a>
-        <a class="btn btn-line" href="https://youtube.com/playlist?list=PLR7QT7khJfBQ" target="_blank" rel="noopener">▶&nbsp; Watch Performance</a>
-      </div>
-      <ul class="chips" aria-label="RTR highlights">
-        <li>TradingView · SuperCharting · MT5</li>
-        <li>All markets, all timeframes</li>
-        <li>Invite-only activation</li>
-        <li>Free sample PDF</li>
-        <li>UPI · Card · Crypto</li>
-      </ul>
-      <p class="hero-note">No free trial and no profit promises — judge RTR first from the bar-replay videos and free sample PDF.</p>
     </div>
     <div class="hero-shots" id="heroCarousel" aria-label="RTR gold chart examples, automatically rotating">
     <figure class="shot hero-slide is-active">
@@ -737,6 +766,21 @@
       <button type="button" class="is-active" aria-label="Show XAUUSD 15 minute chart"></button>
       <button type="button" aria-label="Show XAUUSD 5 minute chart"></button>
     </div>
+    </div>
+    <div class="hero-details">
+      <p class="lede">The <strong>RTR Indicator by RTR Charts</strong> (RTR 3.6.9) is a trading indicator setup for TradingView, SuperCharting and MT5. It puts a complete trade plan on your chart: <strong>BUY/SELL signals, structure-based stoploss and Target 1–7</strong>, with a trend ribbon, ATR volatility filter, session indicator, multi-timeframe dashboard and auto alerts.</p>
+      <div class="cta">
+        <a class="btn btn-lime" href="#plans">View Plans — from ₹5,999</a>
+        <a class="btn btn-line" href="https://youtube.com/playlist?list=PLR7QT7khJfBQ" target="_blank" rel="noopener">▶&nbsp; Watch Performance</a>
+      </div>
+      <ul class="chips" aria-label="RTR highlights">
+        <li>TradingView · SuperCharting · MT5</li>
+        <li>All markets, all timeframes</li>
+        <li>Invite-only activation</li>
+        <li>Free sample PDF</li>
+        <li>UPI · Card · Crypto</li>
+      </ul>
+      <p class="hero-note">No free trial and no profit promises — judge RTR first from the bar-replay videos and free sample PDF.</p>
     </div>
   </div>
 </header>
