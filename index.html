@@ -648,7 +648,13 @@
 .hero-dots{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);z-index:3;display:flex;gap:8px;padding:7px 10px;border-radius:999px;background:rgba(2,12,24,.55);backdrop-filter:blur(6px)}
 .hero-dots button{width:9px;height:9px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.45);cursor:pointer;transition:all .35s ease}
 .hero-dots button.is-active{width:26px;background:var(--lime)}
-@media(max-width:920px){.hero-dots{bottom:54px}}
+.hero-arrow{position:absolute;top:42%;transform:translateY(-50%);z-index:4;width:42px;height:42px;padding:0;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(2,12,24,.62);backdrop-filter:blur(6px);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .25s ease,transform .25s ease}
+.hero-arrow:hover{background:rgba(2,12,24,.88)}
+.hero-arrow:active{transform:translateY(-50%) scale(.94)}
+.hero-arrow:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.hero-arrow-prev{left:12px}
+.hero-arrow-next{right:12px}
+@media(max-width:920px){.hero-dots{bottom:54px}.hero-arrow{width:38px;height:38px;font-size:22px}.hero-arrow-prev{left:8px}.hero-arrow-next{right:8px}}
 @media(prefers-reduced-motion:reduce){.hero-shots .hero-slide{transition:none}}
 </style>
 </head>
@@ -725,6 +731,8 @@
       </button>
       <figcaption><b>RTR on XAUUSD (Gold), 5m</b><span>BUY · SELL · Entry · Stop · Targets 1–7</span><span class="zoom">Tap to enlarge ⤢</span></figcaption>
     </figure>
+    <button type="button" class="hero-arrow hero-arrow-prev" aria-label="Previous chart">&#8249;</button>
+    <button type="button" class="hero-arrow hero-arrow-next" aria-label="Next chart">&#8250;</button>
     <div class="hero-dots" aria-label="Choose hero chart">
       <button type="button" class="is-active" aria-label="Show XAUUSD 15 minute chart"></button>
       <button type="button" aria-label="Show XAUUSD 5 minute chart"></button>
@@ -1324,6 +1332,9 @@ document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='
   }
   function restart(){ clearInterval(timer); timer=setInterval(function(){go(i+1)},4000); }
   dots.forEach(function(d,k){ d.addEventListener('click',function(){go(k);restart();}); });
+  var prev=root.querySelector('.hero-arrow-prev'), next=root.querySelector('.hero-arrow-next');
+  if(prev) prev.addEventListener('click',function(e){e.stopPropagation();go(i-1);restart();});
+  if(next) next.addEventListener('click',function(e){e.stopPropagation();go(i+1);restart();});
   root.addEventListener('mouseenter',function(){clearInterval(timer)});
   root.addEventListener('mouseleave',restart);
   root.addEventListener('touchstart',function(){clearInterval(timer)},{passive:true});
