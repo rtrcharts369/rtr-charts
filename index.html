@@ -641,6 +641,15 @@
 .plan.hot .badge{font-size:13px;padding:8px 22px}
 @media(max-width:920px){.plan.hot{transform:none}}
 @media(prefers-reduced-motion:reduce){.wof-track{transition:none}}
+.hero-shots{position:relative;display:block}
+.hero-shots .shot{margin:0}
+.hero-shots .hero-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transform:scale(1.015);transition:opacity .9s ease,transform .9s ease,visibility 0s linear .9s;pointer-events:none}
+.hero-shots .hero-slide.is-active{position:relative;opacity:1;visibility:visible;transform:scale(1);transition:opacity .9s ease,transform .9s ease;pointer-events:auto;z-index:1}
+.hero-dots{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);z-index:3;display:flex;gap:8px;padding:7px 10px;border-radius:999px;background:rgba(2,12,24,.55);backdrop-filter:blur(6px)}
+.hero-dots button{width:9px;height:9px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.45);cursor:pointer;transition:all .35s ease}
+.hero-dots button.is-active{width:26px;background:var(--lime)}
+@media(max-width:920px){.hero-dots{bottom:54px}}
+@media(prefers-reduced-motion:reduce){.hero-shots .hero-slide{transition:none}}
 </style>
 </head>
 <body id="top">
@@ -703,12 +712,24 @@
       </ul>
       <p class="hero-note">No free trial and no profit promises — judge RTR first from the bar-replay videos and free sample PDF.</p>
     </div>
-    <figure class="shot">
+    <div class="hero-shots" id="heroCarousel" aria-label="RTR gold chart examples, automatically rotating">
+    <figure class="shot hero-slide is-active">
       <button type="button" data-zoom="assets/img-36eaa9b7.webp" aria-label="Enlarge RTR gold chart screenshot">
         <img decoding="async" src="assets/img-36eaa9b7.webp" width="2681" height="1608" fetchpriority="high" alt="RTR 3.6.9 indicator on XAUUSD gold 15-minute chart showing SELL signal, entry, stop and targets 1 to 7 with multi-timeframe dashboard" />
       </button>
       <figcaption><b>RTR on XAUUSD (Gold), 15m</b><span>Entry · Stop · Targets 1–7 · Dashboard</span><span class="zoom">Tap to enlarge ⤢</span></figcaption>
     </figure>
+    <figure class="shot hero-slide" aria-hidden="true">
+      <button type="button" data-zoom="assets/rtr-xauusd-5m-hero.jpg" aria-label="Enlarge RTR gold 5 minute chart screenshot" tabindex="-1">
+        <img decoding="async" src="assets/rtr-xauusd-5m-hero.jpg" width="1598" height="957" loading="lazy" alt="RTR 3.6.9 indicator on XAUUSD gold 5-minute chart showing BUY and SELL signals, entry, stop and targets 1 to 7 with multi-timeframe dashboard" />
+      </button>
+      <figcaption><b>RTR on XAUUSD (Gold), 5m</b><span>BUY · SELL · Entry · Stop · Targets 1–7</span><span class="zoom">Tap to enlarge ⤢</span></figcaption>
+    </figure>
+    <div class="hero-dots" aria-label="Choose hero chart">
+      <button type="button" class="is-active" aria-label="Show XAUUSD 15 minute chart"></button>
+      <button type="button" aria-label="Show XAUUSD 5 minute chart"></button>
+    </div>
+    </div>
   </div>
 </header>
 
@@ -1282,6 +1303,33 @@ lb.querySelector('.wof-lb-prev').onclick=function(){openLb(cur-1)};
 lb.querySelector('.wof-lb-next').onclick=function(){openLb(cur+1)};
 lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
 document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')openLb(cur-1);if(e.key==='ArrowRight')openLb(cur+1)});
+})();
+</script>
+<script>
+(function(){
+  var root=document.getElementById('heroCarousel'); if(!root) return;
+  var slides=root.querySelectorAll('.hero-slide');
+  var dots=root.querySelectorAll('.hero-dots button');
+  var i=0, timer=null;
+  function go(n){
+    i=(n+slides.length)%slides.length;
+    slides.forEach(function(s,k){
+      var active=k===i;
+      s.classList.toggle('is-active',active);
+      s.setAttribute('aria-hidden',active?'false':'true');
+      var btn=s.querySelector('[data-zoom]');
+      if(btn) btn.tabIndex=active?0:-1;
+    });
+    dots.forEach(function(d,k){d.classList.toggle('is-active',k===i)});
+  }
+  function restart(){ clearInterval(timer); timer=setInterval(function(){go(i+1)},4000); }
+  dots.forEach(function(d,k){ d.addEventListener('click',function(){go(k);restart();}); });
+  root.addEventListener('mouseenter',function(){clearInterval(timer)});
+  root.addEventListener('mouseleave',restart);
+  root.addEventListener('touchstart',function(){clearInterval(timer)},{passive:true});
+  root.addEventListener('touchend',restart,{passive:true});
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) clearInterval(timer); else restart(); });
+  go(0); restart();
 })();
 </script>
 </body>
