@@ -537,6 +537,9 @@
   .wall.single{max-width:min(96vw,1700px)}
   .wall img,.shot img{width:100%;height:auto}
   @media(min-width:2200px){.hero-shots,.wall.single{width:min(92vw,2100px);max-width:2100px}}
+
+  .blast{position:fixed;top:50%;width:12px;height:18px;border-radius:3px;z-index:95;pointer-events:none;animation:blastFly 1.1s ease-out forwards}
+  @keyframes blastFly{to{transform:translate(var(--dx),var(--dy)) rotate(720deg);opacity:0}}
 </style>
 
 <script type="application/ld+json">
@@ -1427,5 +1430,7 @@ document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='
   go(0); restart();
 })();
 </script>
+
+<script>document.addEventListener("click",function(e){var a=e.target.closest("a");if(!a||!/Get Plan|checkout/i.test(a.textContent+a.href))return;var cols=["#f5d67b","#2ee6d6","#9be815","#ffffff","#ff7b00"];for(var side=0;side<2;side++){for(var i=0;i<28;i++){var el=document.createElement("i");el.className="blast";el.style.left=side?"100vw":"0";el.style.background=cols[i%cols.length];el.style.setProperty("--dx",(side?-1:1)*(180+Math.random()*420)+"px");el.style.setProperty("--dy",(-260+Math.random()*520)+"px");document.body.appendChild(el);setTimeout(function(x){x.remove()},1200,el)}}});</script>
 </body>
 </html>
