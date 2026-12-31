@@ -514,6 +514,16 @@
 .plan-compare .best{color:var(--lime);font-weight:800}
 .faq details{transition:border-color .3s ease,box-shadow .3s ease}
 .faq details[open]{border-color:rgba(46,230,214,.45);box-shadow:0 16px 38px rgba(0,0,0,.22)}
+
+  .fest-pop{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(2,13,29,.62);backdrop-filter:blur(6px)}
+  body.festival .fest-pop.show{display:flex}
+  .fest-card{position:relative;width:min(680px,92vw);border-radius:22px;padding:44px 34px;text-align:center;color:#fff;background:radial-gradient(520px 240px at 50% -10%,rgba(245,214,123,.28),transparent 65%),linear-gradient(160deg,#0a1f3a,#020d1d);border:1px solid rgba(245,214,123,.55);box-shadow:0 34px 90px rgba(0,0,0,.55);animation:festIn .7s cubic-bezier(.2,.9,.25,1.2)}
+  @keyframes festIn{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+  .fest-card h2{font-size:clamp(30px,5vw,46px);margin:8px 0;color:#fff}
+  .fest-card p{color:#dbeafe;font-size:17px}
+  .fest-card .gold{color:#f5d67b;letter-spacing:.18em;text-transform:uppercase;font-weight:800;font-size:12px}
+  .fest-close{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-size:18px;cursor:pointer}
+  .fest-line{height:1px;background:linear-gradient(90deg,transparent,#f5d67b,transparent);margin:18px auto;width:70%}
 </style>
 
 <script type="application/ld+json">
@@ -701,7 +711,7 @@
 </style>
 </head>
 <body id="top">
-<div class="festival-bar" id="festivalBar" role="status"></div><div class="festival-fx" id="festivalFx" aria-hidden="true"></div>
+<div class="fest-pop" id="festPop" role="dialog" aria-label="Festival greeting"><div class="fest-card"><button class="fest-close" id="festClose" aria-label="Close">×</button><div class="gold">RTR Charts</div><h2 id="festTitle">Happy Festival</h2><div class="fest-line"></div><p>Wishing you clear trades and a prosperous year ahead.</p></div></div><div class="festival-bar" id="festivalBar" role="status"></div><div class="festival-fx" id="festivalFx" aria-hidden="true"></div>
 
 <nav class="nav" aria-label="Main">
   <div class="nav-in">
@@ -1302,6 +1312,9 @@
       document.body.style.setProperty("--fest-a",theme[0]);document.body.style.setProperty("--fest-b",theme[1]);document.body.style.setProperty("--fest-soft",theme[2]);
       document.body.classList.add("festival");
       var bar=document.getElementById("festivalBar"); if(bar) bar.textContent="✦ Happy "+name+" from RTR Charts ✦";
+      
+      var pop=document.getElementById("festPop"),ttl=document.getElementById("festTitle");
+      if(pop && !sessionStorage.getItem("festSeen"+key)){if(ttl)ttl.textContent="Happy "+name;pop.classList.add("show");sessionStorage.setItem("festSeen"+key,"1");setTimeout(function(){pop.classList.remove("show")},3000);var cl=document.getElementById("festClose");if(cl)cl.onclick=function(){pop.classList.remove("show")}}
       var fx=document.getElementById("festivalFx");
       if(fx && !fx.children.length){var cols=["#f5d67b","#ffffff",theme[0]];for(var i=0;i<18;i++){var el=document.createElement("i");el.style.left=(Math.random()*100)+"%";el.style.background=cols[i%cols.length];el.style.top=(Math.random()*70)+"%";el.style.color=cols[i%cols.length];el.style.animationDuration=(5+Math.random()*5)+"s";el.style.animationDelay=(-Math.random()*6)+"s";fx.appendChild(el)}}
     }
