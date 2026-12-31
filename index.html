@@ -517,8 +517,8 @@
 
   .fest-pop{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(2,13,29,.62);backdrop-filter:blur(6px)}
   body.festival .fest-pop.show{display:flex}
-  .fest-card{position:relative;width:min(680px,92vw);border-radius:22px;padding:44px 34px;text-align:center;color:#fff;background:radial-gradient(520px 240px at 50% -10%,rgba(245,214,123,.28),transparent 65%),linear-gradient(160deg,#0a1f3a,#020d1d);border:1px solid rgba(245,214,123,.55);box-shadow:0 34px 90px rgba(0,0,0,.55);animation:festIn .7s cubic-bezier(.2,.9,.25,1.2)}
-  @keyframes festIn{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+  .fest-card{position:relative;width:min(680px,92vw);border-radius:22px;padding:44px 34px;text-align:center;color:#fff;background:radial-gradient(520px 240px at 50% -10%,rgba(245,214,123,.28),transparent 65%),linear-gradient(160deg,#0a1f3a,#020d1d);border:1px solid rgba(245,214,123,.55);box-shadow:0 34px 90px rgba(0,0,0,.55);animation:festIn .8s cubic-bezier(.18,1.4,.3,1)}
+  @keyframes festIn{0%{opacity:0;transform:translateY(40px) scale(.9) rotate(-2deg)}60%{opacity:1;transform:translateY(-6px) scale(1.02) rotate(1deg)}100%{opacity:1;transform:none}} .fest-card::before{content:"✦ ✦ ✦";position:absolute;top:14px;left:20px;color:#f5d67b;letter-spacing:8px;animation:festGlow 2s ease-in-out infinite alternate}
   .fest-card h2{font-size:clamp(30px,5vw,46px);margin:8px 0;color:#fff}
   .fest-card p{color:#dbeafe;font-size:17px}
   .fest-card .gold{color:#f5d67b;letter-spacing:.18em;text-transform:uppercase;font-weight:800;font-size:12px}
