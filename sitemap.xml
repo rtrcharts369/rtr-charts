@@ -1,16 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://rtrcharts369.github.io/rtr-charts/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://rtrcharts369.github.io/rtr-charts/rtr-indicator.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url><loc>https://rtrcharts369.github.io/rtr-charts/terms-and-condition.html</loc></url>
+  <url><loc>https://rtrcharts369.github.io/rtr-charts/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://rtrcharts369.github.io/rtr-charts/rtr-indicator.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://rtrcharts369.github.io/rtr-charts/how-to-add-rtr-indicator.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://rtrcharts369.github.io/rtr-charts/rtr-indicator-for-nifty.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://rtrcharts369.github.io/rtr-charts/entry-stoploss-target-indicator.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://rtrcharts369.github.io/rtr-charts/terms-and-condition.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.3</priority></url>
 </urlset>
